@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taniya Birthday Premium</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --pink:#ffb6d9;
+  --pink-light:#ffd8ec;
+  --purple:#c8a2ff;
+  --gold:#ffe9a6;
+  --gold-grad:linear-gradient(45deg,#fff4c4,#ffd788,#ffeba3);
+  --bg-grad:linear-gradient(135deg,#ffcef0,#ffc8e3,#e2c4ff,#c4d7ff);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:'Poppins',sans-serif;
+  background:var(--bg-grad);
+  overflow-x:hidden;
+  color:#fff;
+}
+
+/* PAGE INDICATOR */
+.page-indicator{
+  position:fixed;
+  right:20px;top:50%;transform:translateY(-50%);
+  display:flex;flex-direction:column;gap:12px;
+  z-index:100;
+}
+.page-indicator span{
+  width:12px;height:12px;border-radius:50%;
+  background:#ffffff77;cursor:pointer;
+}
+.page-indicator span.active{
+  background:var(--gold-grad);
+}
+
+/* SECTIONS */
+section{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  text-align:center;
+  padding:1rem;
+}
+
+/* HERO PAGE */
+.hero h1{
+  font-size:4rem;
+  font-family:'Dancing Script',cursive;
+  background:var(--gold-grad);
+  -webkit-background-clip:text;
+  color:transparent;
+  text-shadow: 0 0 15px rgba(255,255,255,0.3);
+  animation:shine 4s infinite;
+}
+@keyframes shine{
+  50%{filter:drop-shadow(0 0 25px #ffe6b8);}
+}
+.subtitle{
+  margin-top:1rem;
+  font-size:1.4rem;
+  font-weight:400;
+  color:#fff;
+  text-shadow: 0 0 5px #ffb6d9;
+  overflow:hidden;
+  white-space:nowrap;
+  width:0;
+  border-right:2px solid #fff;
+  animation:typing 3s steps(40,end) forwards,blink .7s infinite;
+}
+@keyframes typing{to{width:380px;}}
+@keyframes blink{50%{border-right-color:transparent;}}
+.cta{
+  margin-top:2rem;
+  padding:1rem 2.5rem;
+  background:var(--gold-grad);
+  border-radius:40px;
+  color:#000;
+  font-weight:700;
+  font-size:1.3rem;
+  cursor:pointer;
+}
+
+/* SPARKLES */
+.sparkle{
+  position:absolute;
+  width:8px;height:8px;border-radius:50%;
+  background:#fff;
+  opacity:.8;
+  animation:float 6s infinite ease-in-out;
+}
+@keyframes float{
+  50%{transform:translateY(-40px);}
+}
+
+/* ROTATING IMAGES */
+.rotate-img{
+  width:200px;
+  height:200px;
+  border-radius:20px;
+  border:4px solid #fff;
+  object-fit:cover;
+  box-shadow:0 0 25px #fff5;
+  animation:slowspin 12s linear infinite;
+}
+@keyframes slowspin{
+  from{transform:rotateY(0deg);}
+  to{transform:rotateY(360deg);}
+}
+
+/* CARD BOX */
+.cardbox{
+  width:160px;
+  margin-top:2rem;
+  cursor:pointer;
+  transition:.3s;
+  animation:bounce 2.5s infinite;
+  box-shadow:0 0 15px #ffb6d9;
+  border-radius:15px;
+}
+@keyframes bounce{
+  50%{transform:translateY(-12px);}
+}
+
+/* WISH CARD */
+.wish-card{
+  display:none;
+  margin-top:2rem;
+  background:rgba(255,255,255,0.25);
+  backdrop-filter:blur(20px);
+  padding:2.5rem;
+  border-radius:25px;
+  width:80%;
+  max-width:800px;
+  color:#fff;
+  font-size:1.4rem;
+  line-height:2;
+  animation:fadein .7s forwards;
+  opacity:0;
+  border:2px solid var(--gold);
+  box-shadow:0 0 30px #ffffff70;
+  text-align:left;
+}
+@keyframes fadein{to{opacity:1;}}
+
+/* HEARTS */
+.heart{
+  position:absolute;
+  font-size:28px;
+  color:#ff5fa9;
+  animation:rise 2s forwards ease-out;
+}
+@keyframes rise{
+  from{transform:translateY(0);opacity:1;}
+  to{transform:translateY(-180px);opacity:0;}
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .rotate-img{width:150px;height:150px;}
+  .cardbox{width:120px;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE INDICATOR -->
+<div class="page-indicator">
+  <span class="active" data-target="hero"></span>
+  <span data-target="page2"></span>
+</div>
+
+<!-- PAGE 1 -->
+<section class="hero" id="hero">
+  <h1>Happy Birthday Taniya 🎀</h1>
+  <div class="subtitle">Your Special Day • 5 December</div>
+  <button class="cta" id="openNext">Open Surprise</button>
+
+  <!-- Sparkles -->
+  <script>
+    for(let i=0;i<30;i++){
+      document.write(`<div class="sparkle" style="top:${Math.random()*100}%;left:${Math.random()*100}%;animation-delay:${Math.random()*2}s"></div>`);
+    }
+  </script>
+</section>
+
+<!-- PAGE 2 -->
+<section id="page2" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;">
+
+  <!-- ROTATING IMAGES -->
+  <div style="display:flex;gap:1.5rem;flex-wrap:wrap;justify-content:center;">
+    <img src="https://i.ibb.co/QF344PjP/Whats-App-Image-2025-12-04-at-22-17-48-8bfa06b3.jpg" class="rotate-img" alt="Friend photo 1">
+    <img src="https://i.ibb.co/DHQ5ghw8/Whats-App-Image-2025-12-04-at-22-17-49-7bbe224f.jpg" class="rotate-img" alt="Friend photo 2">
+    <img src="https://i.ibb.co/VY5kCDmD/Whats-App-Image-2025-12-04-at-22-17-50-c142e8a7.jpg" class="rotate-img" alt="Friend photo 3">
+    <img src="https://i.ibb.co/fY0wMnfC/Whats-App-Image-2025-12-04-at-22-17-48-00426fb2.jpg" class="rotate-img" alt="Friend photo 4">
+    <img src="https://i.ibb.co/VY92yxQs/Whats-App-Image-2025-12-04-at-22-17-49-2a020a64.jpg" class="rotate-img" alt="Friend photo 5">
+  </div>
+
+  <!-- CARD BOX -->
+  <img src="https://i.ibb.co/zhs5rS9B/present-gift.gif"
+       class="cardbox"
+       id="cardBox"
+       alt="Open Card">
+
+  <!-- WISHES -->
+  <div class="wish-card" id="wishCard">
+    Hey <b>Taniya</b>! 🎉🎀<br><br>
+    Happy Birthday to one of the most amazing friends ever! 🥳  
+    I hope your day is filled with laughter, hugs, surprises, and all the little moments that make you smile from ear to ear.  
+    You deserve endless joy, fun adventures, and the kind of happiness that makes your heart feel light and your cheeks hurt from laughing too much.  
+
+    This past year has been so much better because of your friendship — your kindness, humor, and positivity light up every room you walk into. 🌸  
+    I wish that this year brings you new experiences, exciting opportunities, and unforgettable memories with all the people who love you.  
+
+    Never stop being the amazing, cheerful, and fun friend that you are. 💖  
+    Remember, no matter how crazy life gets, I’ll always be here cheering you on, laughing with you, and creating more silly, wonderful memories together.  
+
+    May this birthday be the start of your best year yet — full of surprises, laughter, love, and everything you’ve ever dreamed of. 🎈🎂✨  
+    Thanks for being such a fantastic friend — you truly make life brighter and better!  
+
+    Lots of love and birthday hugs,  
+    — Your friend, <b>Shaswat</b>
+  </div>
+
+</section>
+
+<script>
+/* PAGE SWITCH */
+document.getElementById("openNext").onclick = () => {
+  document.getElementById("page2").scrollIntoView({behavior:"smooth"});
+};
+
+/* INDICATOR UPDATE */
+const sec=document.querySelectorAll("section");
+const dots=document.querySelectorAll(".page-indicator span");
+window.addEventListener("scroll",()=>{
+  let i=[...sec].findIndex(s=>s.getBoundingClientRect().top>=-200);
+  if(i!==-1){
+    dots.forEach(d=>d.classList.remove("active"));
+    dots[i].classList.add("active");
+  }
+});
+
+/* CARD CLICK */
+const card=document.getElementById("cardBox");
+const wishes=document.getElementById("wishCard");
+
+card.addEventListener("click",()=>{
+  wishes.style.display="block";
+
+  // hearts float
+  for(let i=0;i<25;i++){
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤";
+    h.style.left=(card.offsetLeft+80)+"px";
+    h.style.top=(card.offsetTop)+"px";
+    h.style.position="absolute";
+    h.style.animationDelay=(Math.random()*0.5)+"s";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),2500);
+  }
+});
+</script>
+
+</body>
+</html>
